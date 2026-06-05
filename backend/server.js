@@ -84,6 +84,31 @@ const findRuleBasedMatches = (customer) => {
   }).slice(0, 10); // Limit to top 10 initial filters
 };
 
+// Helper: AI generation with fallback
+const generateWithFallback = async (prompt) => {
+  if (!ai) throw new Error("AI not initialized");
+  try {
+    return await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: prompt
+    });
+  } catch (err1) {
+    console.warn("gemini-2.5-flash failed, falling back to gemini-2.0-flash. Error:", err1.message);
+    try {
+      return await ai.models.generateContent({
+        model: 'gemini-2.0-flash',
+        contents: prompt
+      });
+    } catch (err2) {
+      console.warn("gemini-2.0-flash failed, falling back to gemini-flash-latest. Error:", err2.message);
+      return await ai.models.generateContent({
+        model: 'gemini-flash-latest',
+        contents: prompt
+      });
+    }
+  }
+};
+
 // 4. Get Matches & AI Scoring
 app.get('/api/customers/:id/matches', async (req, res) => {
   const customer = profiles.find(p => p.id === req.params.id);
@@ -109,10 +134,7 @@ app.get('/api/customers/:id/matches', async (req, res) => {
 
     const prompt = `You are an expert Indian matchmaker. Evaluate the compatibility of this client:\n${custProfile}\n\nAgainst these potential matches:\n${matchesProfiles}\n\nFor each match, provide a JSON object in an array with 'id', 'score' (0-100), 'reason' (1 sentence summary), 'greenFlags' (array of 1-2 bullet points on strong cultural/lifestyle alignment), and 'frictionPoints' (array of 1-2 bullet points on potential issues like Diet/Manglik mismatches). Return ONLY a valid JSON array.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: prompt
-    });
+    const response = await generateWithFallback(prompt);
 
     let aiOutput = response.text.replace(/\`\`\`json/g, '').replace(/\`\`\`/g, '').trim();
     let aiScores = [];
@@ -158,10 +180,7 @@ app.post('/api/customers/:id/generate-email', async (req, res) => {
   try {
     const prompt = `You are a professional matchmaker at The Date Crew. Write a short, warm, and personalized introductory email (3-4 sentences max) to ${customer.firstName} suggesting ${match.firstName} (${match.age}, ${match.designation} in ${match.city}) as a potential match. Highlight 1-2 reasons they might be compatible based on their shared background (e.g. they both speak ${customer.languages[0]}).`;
     
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: prompt
-    });
+    const response = await generateWithFallback(prompt);
 
     res.json({ email: response.text });
   } catch (error) {

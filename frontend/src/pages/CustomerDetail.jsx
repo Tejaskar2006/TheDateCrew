@@ -63,7 +63,7 @@ const CustomerDetail = () => {
         <Link to="/" className="btn btn-outline" style={{ display: 'inline-flex', padding: '0.5rem 1rem', marginBottom: '1rem' }}>
           <ArrowLeft size={18} /> Back to Dashboard
         </Link>
-        <div className="flex justify-between items-end">
+        <div className="customer-header-title">
           <div>
             <h1 style={{ marginBottom: '0.5rem' }}>{customer.firstName} {customer.lastName}</h1>
             <p className="flex items-center gap-2"><MapPin size={18}/> {customer.city}, {customer.country}</p>
@@ -72,14 +72,14 @@ const CustomerDetail = () => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'start' }}>
+      <div className="customer-detail-grid">
         {/* Left Column - Biodata */}
         <div className="flex flex-col gap-6">
           <div className="card">
             <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <User size={20} color="var(--accent-primary)"/> Personal Information
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="grid-cols-2">
               <div><p style={{ fontSize: '0.875rem' }}>Gender</p><div style={{ fontWeight: 500 }}>{customer.gender}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Date of Birth</p><div style={{ fontWeight: 500 }}>{customer.dob} ({customer.age} yrs)</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Height</p><div style={{ fontWeight: 500 }}>{customer.height}</div></div>
@@ -97,7 +97,7 @@ const CustomerDetail = () => {
             <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Home size={20} color="var(--accent-primary)"/> Family & Lifestyle
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="grid-cols-2">
               <div><p style={{ fontSize: '0.875rem' }}>Family Type</p><div style={{ fontWeight: 500 }}>{customer.familyType}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Family Values</p><div style={{ fontWeight: 500 }}>{customer.familyValues}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Drinking</p><div style={{ fontWeight: 500 }}>{customer.drinking}</div></div>
@@ -109,7 +109,7 @@ const CustomerDetail = () => {
             <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Briefcase size={20} color="var(--accent-primary)"/> Education & Career
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="grid-cols-2">
               <div><p style={{ fontSize: '0.875rem' }}>Education</p><div style={{ fontWeight: 500 }}>{customer.education}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Income</p><div style={{ fontWeight: 500 }}>{customer.income}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Company</p><div style={{ fontWeight: 500 }}>{customer.company}</div></div>
@@ -121,7 +121,7 @@ const CustomerDetail = () => {
             <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               Preferences
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="grid-cols-2">
               <div><p style={{ fontSize: '0.875rem' }}>Want Kids</p><div style={{ fontWeight: 500 }}>{customer.wantKids}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Open to Relocate</p><div style={{ fontWeight: 500 }}>{customer.relocate}</div></div>
               <div><p style={{ fontSize: '0.875rem' }}>Open to Pets</p><div style={{ fontWeight: 500 }}>{customer.pets}</div></div>
@@ -138,7 +138,7 @@ const CustomerDetail = () => {
         {/* Right Column - Matching Logic */}
         <div className="flex flex-col gap-6">
           <div className="card" style={{ background: 'linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%)', border: '1px solid var(--accent-primary)' }}>
-            <div className="flex justify-between items-center" style={{ marginBottom: '1.5rem' }}>
+            <div className="header-actions" style={{ marginBottom: '1.5rem' }}>
               <div>
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-primary)' }}>
                   <Users size={24} /> AI Match Finder

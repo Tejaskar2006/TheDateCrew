@@ -41,12 +41,12 @@ const Dashboard = () => {
 
   return (
     <div className="animate-fade-in">
-      <div className="flex justify-between items-center" style={{ marginBottom: '2rem' }}>
+      <div className="dashboard-header">
         <div>
           <h1>Dashboard</h1>
           <p>Manage your assigned customers and find matches.</p>
         </div>
-        <div style={{ position: 'relative', width: '300px' }}>
+        <div className="search-container">
           <Search size={20} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
           <input 
             type="text" 
